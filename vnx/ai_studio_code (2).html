@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VNX Drive &amp; Concierge | Driven by Excellence. Defined by Service.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: { 950: '#050507', 900: '#0b0b0f', 800: '#14141b' },
+            gold: { 300: '#f3e5ab', 400: '#e6c687', 500: '#cb9f54', 600: '#a87e38' },
+            platinum: { 100: '#f5f5f3', 200: '#dfdfdc', 400: '#a1a1aa' }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #050507; color: #dfdfdc; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .gold-gradient-text { background: linear-gradient(135deg, #f3e5ab 0%, #cb9f54 50%, #9b7430 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    canvas.sig-pad { touch-action: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-black">
+
+  <!-- Top Bar -->
+  <div class="bg-black border-b border-gold-500/20 text-[11px] sm:text-xs py-2 px-4 text-center text-platinum-400">
+    <span><strong class="text-gold-400">VNX Drive &amp; Concierge</strong> • Kenya • Executive Travel, Airport Transfers &amp; 4x4 Mobility • Call/WhatsApp: <a href="tel:+254794519404" class="text-white font-semibold hover:text-gold-400">+254 794 519 404</a></span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-obsidian-950/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#home" onclick="navigateTo('home')" class="flex items-center gap-3">
+        <svg viewBox="0 0 240 100" class="h-11 w-auto" aria-label="VNX Logo">
+          <defs>
+            <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f3e5ab"/><stop offset="50%" stop-color="#cb9f54"/><stop offset="100%" stop-color="#8a6321"/></linearGradient>
+            <linearGradient id="s1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#dfdfdc"/><stop offset="100%" stop-color="#9ca3af"/></linearGradient>
+          </defs>
+          <path d="M18 35 C52 30, 82 28, 108 18 C134 8, 168 8, 200 18 C218 24, 228 28, 234 31" fill="none" stroke="url(#g1)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M106 20 C130 12, 160 12, 178 20 L150 22 Z" fill="url(#s1)" opacity="0.9"/>
+          <text x="120" y="88" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="62" letter-spacing="3"><tspan fill="url(#g1)">VN</tspan><tspan fill="url(#s1)">X</tspan></text>
+        </svg>
+        <div class="leading-tight hidden sm:block">
+          <div class="font-serif text-base font-bold tracking-wider text-white">VNX <span class="text-gold-400">DRIVE &amp; CONCIERGE</span></div>
+          <div class="text-[10px] uppercase tracking-[0.2em] text-platinum-400">Driven by Excellence</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-platinum-400">
+        <a href="#fleet" onclick="navigateTo('home')" class="hover:text-gold-400 transition">Fleet &amp; 3D View</a>
+        <a href="#concierge" onclick="navigateTo('home')" class="hover:text-gold-400 transition">Concierge</a>
+        <a href="#rental-details" onclick="navigateTo('home')" class="hover:text-gold-400 transition">Rental Info</a>
+        <button onclick="navigateTo('account')" class="hover:text-gold-400 transition">Client Account</button>
+        <button onclick="navigateTo('admin')" class="text-gold-400/90 hover:text-gold-300 font-semibold transition">Admin Portal</button>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="navUserBtn" onclick="navigateTo('account')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-platinum-200 hover:text-gold-400 px-3 py-2 rounded-xl border border-white/10 hover:border-gold-500/40 transition">Sign In / Register</button>
+        <button onclick="navigateTo('admin')" class="md:hidden text-xs font-bold text-gold-400 px-2.5 py-2 rounded-xl border border-gold-500/30">Admin</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: STOREFRONT HOME -->
+  <main id="view_home">
+    <section class="relative overflow-hidden border-b border-white/10" style="background: radial-gradient(ellipse at top, rgba(203,159,84,0.16), transparent 55%), linear-gradient(180deg, #050507 0%, #0b0b0f 100%);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-300 text-xs font-semibold mb-5">✦ Driven by Excellence. Defined by Service.</div>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.08] tracking-tight">
+              Where premium transportation meets <span class="gold-gradient-text">exceptional lifestyle service.</span>
+            </h1>
+            <p class="mt-5 text-sm sm:text-base text-platinum-400 max-w-2xl leading-relaxed">
+              From executive travel and airport transfers to personalized concierge assistance and rugged 4x4 Kenya expeditions, we handle the details so you can focus on the experience.
+            </p>
+          </div>
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="rounded-3xl bg-black/90 border border-gold-500/35 p-6 sm:p-8 shadow-2xl shadow-gold-500/10">
+              <svg viewBox="0 0 360 190" class="h-36 sm:h-44 w-auto" aria-label="VNX Drive and Concierge Logo">
+                <defs>
+                  <linearGradient id="vnxGold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f3e5ab"/><stop offset="45%" stop-color="#cb9f54"/><stop offset="100%" stop-color="#8a6321"/></linearGradient>
+                  <linearGradient id="vnxSilver" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#dfdfdc"/><stop offset="100%" stop-color="#9ca3af"/></linearGradient>
+                </defs>
+                <path d="M42 42 C85 36, 120 34, 150 22 C180 10, 222 10, 260 22 C288 30, 305 34, 316 36 C309 42, 304 44, 312 48" fill="none" stroke="url(#vnxGold)" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M148 25 C178 15, 212 15, 234 25 L202 27 Z" fill="url(#vnxSilver)" opacity="0.9"/>
+                <path d="M115 38 C165 34, 220 33, 272 36" fill="none" stroke="url(#vnxGold)" stroke-width="1.6" opacity="0.85"/>
+                <text x="180" y="108" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="74" letter-spacing="4"><tspan fill="url(#vnxGold)">VN</tspan><tspan fill="url(#vnxSilver)">X</tspan></text>
+                <line x1="48" y1="118" x2="312" y2="118" stroke="url(#vnxGold)" stroke-width="1" opacity="0.7"/>
+                <text x="180" y="141" text-anchor="middle" font-family="Georgia, serif" font-size="20" letter-spacing="5" fill="url(#vnxSilver)">DRIVE <tspan fill="url(#vnxGold)">&amp;</tspan> CONCIERGE</text>
+                <line x1="48" y1="158" x2="158" y2="158" stroke="url(#vnxGold)" stroke-width="1" opacity="0.7"/>
+                <g transform="translate(167, 147)"><circle cx="13" cy="4.5" r="1.5" fill="url(#vnxGold)"/><path d="M5 13 C5 8, 21 8, 21 13 Z" fill="url(#vnxGold)"/><rect x="3" y="13.5" width="20" height="2" rx="1" fill="url(#vnxGold)"/></g>
+                <line x1="202" y1="158" x2="312" y2="158" stroke="url(#vnxGold)" stroke-width="1" opacity="0.7"/>
+                <text x="180" y="179" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" letter-spacing="2.4" fill="url(#vnxGold)">DRIVEN BY EXCELLENCE. DEFINED BY SERVICE.</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="mt-10 bg-obsidian-900/95 border border-gold-500/25 rounded-2xl p-4 sm:p-6 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4 mb-5">
+            <div class="inline-flex bg-black p-1 rounded-xl border border-white/10">
+              <button onclick="setMode('self_drive')" id="btn_self_drive" class="px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-gradient-to-r from-gold-600 to-gold-500 text-black shadow">Self Drive</button>
+              <button onclick="setMode('chauffeured')" id="btn_chauffeured" class="px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-platinum-400 hover:text-white">Chauffeured</button>
+              <button onclick="setMode('concierge')" id="btn_concierge" class="px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-platinum-400 hover:text-white">VIP Concierge</button>
+            </div>
+            <div id="modeNote" class="text-xs text-gold-300 font-medium">Self Drive: Valid Driving License (2+ yrs) &amp; ID/Passport required</div>
+          </div>
+          <form onsubmit="handleSearch(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end">
+            <div class="lg:col-span-3">
+              <label class="block text-xs font-semibold text-platinum-400 mb-1.5">Pick-up location</label>
+              <select id="pickupCity" class="w-full h-12 px-3.5 rounded-xl bg-black border border-white/15 text-sm text-white">
+                <option value="Nairobi">Nairobi (JKIA / Westlands / Karen)</option>
+                <option value="Nakuru">Nakuru (Town / Lake Nakuru)</option>
+                <option value="Eldoret">Eldoret (Airport / CBD)</option>
+                <option value="Mombasa">Mombasa (Moi Airport / Nyali)</option>
+                <option value="Diani">Diani (Ukunda / Beach Resorts)</option>
+                <option value="Kisumu">Kisumu (Airport / Lakeshore)</option>
+              </select>
+            </div>
+            <div class="lg:col-span-3">
+              <label class="block text-xs font-semibold text-platinum-400 mb-1.5">Return location</label>
+              <select id="returnCity" class="w-full h-12 px-3.5 rounded-xl bg-black border border-white/15 text-sm text-white">
+                <option value="same">Same as pick-up spot</option><option value="Nairobi">Nairobi / JKIA</option><option value="Nakuru">Nakuru</option><option value="Eldoret">Eldoret</option><option value="Mombasa">Mombasa</option><option value="Diani">Diani</option><option value="Kisumu">Kisumu</option>
+              </select>
+            </div>
+            <div class="lg:col-span-2"><label class="block text-xs font-semibold text-platinum-400 mb-1.5">Pick-up date</label><input type="date" id="pickupDate" onchange="renderFleet()" class="w-full h-12 px-3 rounded-xl bg-black border border-white/15 text-sm text-white" /></div>
+            <div class="lg:col-span-2"><label class="block text-xs font-semibold text-platinum-400 mb-1.5">Return date</label><input type="date" id="returnDate" onchange="renderFleet()" class="w-full h-12 px-3 rounded-xl bg-black border border-white/15 text-sm text-white" /></div>
+            <div class="lg:col-span-2"><button type="submit" class="w-full h-12 bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-black font-bold text-sm rounded-xl transition">Find Vehicle</button></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fleet -->
+    <section id="fleet" class="py-16 bg-obsidian-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-400">Executive &amp; All-Terrain Fleet</span>
+            <div class="mt-2 flex flex-wrap items-center gap-3">
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Choose your vehicle in</h2>
+              <select id="fleetCity" onchange="renderFleet()" class="px-3.5 py-1.5 rounded-xl bg-obsidian-900 border border-gold-500/40 text-gold-400 font-bold text-lg">
+                <option value="All">All Cities (Kenya)</option><option value="Nairobi">Nairobi</option><option value="Nakuru">Nakuru</option><option value="Eldoret">Eldoret</option><option value="Mombasa">Mombasa</option><option value="Diani">Diani</option><option value="Kisumu">Kisumu</option>
+              </select>
+            </div>
+            <p class="mt-2 text-sm text-platinum-400">Switch any card between <strong class="text-white">Actual Photo</strong> and <strong class="text-gold-400">Interactive 3D Showroom</strong>.</p>
+          </div>
+          <div class="inline-flex items-center gap-2 bg-obsidian-900 border border-white/10 rounded-xl px-3 py-2 self-start">
+            <span class="text-xs text-gold-400 font-bold">Terrain:</span>
+            <select id="terrainFilter" onchange="renderFleet()" class="bg-transparent text-xs sm:text-sm font-semibold text-white focus:outline-none">
+              <option value="all" class="bg-obsidian-900">All Capabilities</option>
+              <option value="4x4_safari" class="bg-obsidian-900">4x4 Off-Road &amp; National Parks</option>
+              <option value="awd_gravel" class="bg-obsidian-900">AWD / Gravel &amp; Upcountry</option>
+              <option value="city_highway" class="bg-obsidian-900">Executive Urban &amp; Highway</option>
+            </select>
+          </div>
+        </div>
+        <div class="mt-7 flex items-center gap-2 overflow-x-auto no-scrollbar pb-2" id="catTabs"></div>
+        <div id="fleetGrid" class="mt-7 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Concierge -->
+    <section id="concierge" class="py-16 bg-obsidian-900 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-400">Lifestyle &amp; Mobility</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Executive Travel, Airport Transfers &amp; Personalized Concierge</h2>
+          <p class="text-sm sm:text-base text-platinum-400 leading-relaxed">Whether you’re attending a business meeting, planning a special occasion, or simply seeking a seamless travel experience, <strong class="text-white">VNX Drive &amp; Concierge</strong> is your trusted partner in Kenya.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm pt-2">
+            <div class="bg-obsidian-950 border border-white/10 rounded-xl p-3 text-platinum-200">✦ JKIA &amp; Wilson VIP Meet-and-Greet</div>
+            <div class="bg-obsidian-950 border border-white/10 rounded-xl p-3 text-platinum-200">✦ Corporate &amp; Diplomatic Convoys</div>
+            <div class="bg-obsidian-950 border border-white/10 rounded-xl p-3 text-platinum-200">✦ Bridal &amp; Special Occasion Styling</div>
+            <div class="bg-obsidian-950 border border-white/10 rounded-xl p-3 text-platinum-200">✦ Safari Lodge &amp; Lifestyle Coordination</div>
+          </div>
+        </div>
+        <form onsubmit="submitConcierge(event)" class="lg:col-span-6 bg-obsidian-950 border border-gold-500/30 rounded-2xl p-6 space-y-4">
+          <h3 class="font-serif text-2xl font-bold text-white">Request Concierge Assistance</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <select id="conService" class="px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white">
+              <option>JKIA / Wilson VIP Airport Transfer</option><option>Corporate / Executive Chauffeur</option><option>Wedding &amp; Special Occasion Fleet</option><option>Bespoke Safari &amp; Concierge Itinerary</option>
+            </select>
+            <select id="conCity" class="px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white">
+              <option>Nairobi</option><option>Mombasa</option><option>Diani</option><option>Nakuru</option><option>Eldoret</option><option>Kisumu</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input id="conName" required placeholder="Your Name" class="px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+            <input id="conPhone" required placeholder="Phone / WhatsApp" class="px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+            <input id="conDate" type="date" class="px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+          </div>
+          <textarea id="conDetails" required rows="3" placeholder="Flight number, occasion, preferred vehicle, or concierge requests..." class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white"></textarea>
+          <div id="conMsg" class="hidden text-xs text-gold-300 bg-gold-500/10 border border-gold-500/30 rounded-xl p-3"></div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-black font-bold text-sm">Send Concierge Request via WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Necessary Rental Details -->
+    <section id="rental-details" class="py-14 bg-obsidian-950 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+        <div class="rounded-2xl bg-obsidian-900 border border-white/10 p-6"><h3 class="font-bold text-gold-400 mb-2">ID, License &amp; Contract</h3><p class="text-platinum-400">Once your booking deposit is confirmed, VNX issues your private <strong>/new-customer</strong> verification link to submit your ID/Passport, Driving License, and sign the digital rental contract.</p></div>
+        <div class="rounded-2xl bg-obsidian-900 border border-white/10 p-6"><h3 class="font-bold text-gold-400 mb-2">Booking Deposit &amp; Payments</h3><p class="text-platinum-400">A <strong>20% booking deposit</strong> via M-Pesa, Visa/Mastercard, or Bank Transfer locks your selected vehicle towards your trip total. Balance is settled upon vehicle handover.</p></div>
+        <div class="rounded-2xl bg-obsidian-900 border border-white/10 p-6"><h3 class="font-bold text-gold-400 mb-2">Insurance &amp; 24/7 Rescue</h3><p class="text-platinum-400">All vehicles carry comprehensive insurance, Full-to-Full fuel policy, and 24/7 Kenya-wide mechanical rescue &amp; replacement support.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: CLIENT ACCOUNT -->
+  <section id="view_account" class="hidden py-14 min-h-[75vh] bg-obsidian-950">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between mb-8">
+        <div><span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">VNX Client Portal</span><h2 class="font-serif text-3xl font-bold text-white mt-1">My Account &amp; Bookings</h2></div>
+        <button onclick="navigateTo('home')" class="text-xs font-semibold text-platinum-400 hover:text-white border border-white/15 px-3.5 py-2 rounded-xl">← Back to Fleet</button>
+      </div>
+      <div id="accountAuthBox" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <form onsubmit="handleClientRegister(event)" class="bg-obsidian-900 border border-gold-500/30 rounded-2xl p-6 space-y-4">
+          <h3 class="font-serif text-2xl font-bold text-white">Create Client Account</h3>
+          <input id="regName" required placeholder="Full Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+          <input id="regEmail" required type="email" placeholder="Email Address *" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+          <input id="regPhone" required placeholder="Phone / WhatsApp (+254...) *" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+          <input id="regIdNum" required placeholder="National ID or Passport Number *" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+          <input id="regPass" required type="password" minlength="6" placeholder="Create Password (min 6 chars) *" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+          <div id="regMsg" class="hidden text-xs p-3 rounded-xl"></div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold-600 to-gold-500 text-black font-bold text-sm">Create Account</button>
+        </form>
+        <form onsubmit="handleClientLogin(event)" class="bg-obsidian-900 border border-white/10 rounded-2xl p-6 space-y-4 self-start">
+          <h3 class="font-serif text-2xl font-bold text-white">Sign In</h3>
+          <input id="loginEmail" required type="email" placeholder="Email Address *" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+          <input id="loginPass" required type="password" placeholder="Password *" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+          <div id="loginMsg" class="hidden text-xs p-3 rounded-xl"></div>
+          <button type="submit" class="w-full py-3 rounded-xl border border-gold-500/50 text-gold-400 hover:bg-gold-500 hover:text-black font-bold text-sm transition">Sign In</button>
+        </form>
+      </div>
+      <div id="accountDashboard" class="hidden space-y-6">
+        <div class="bg-obsidian-900 border border-gold-500/30 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+          <div><div class="text-xs text-gold-400 font-bold uppercase tracking-wider">Verified VNX Client</div><h3 id="accUserName" class="text-2xl font-bold text-white mt-0.5"></h3><p id="accUserMeta" class="text-xs text-platinum-400 mt-1"></p></div>
+          <div class="flex items-center gap-4">
+            <div class="text-right bg-black border border-white/10 px-4 py-2.5 rounded-xl"><div class="text-[10px] uppercase text-platinum-400">Client Rating</div><div id="accUserRating" class="text-lg font-extrabold text-gold-400">5.0 ★</div></div>
+            <button onclick="logoutClient()" class="px-4 py-2 rounded-xl border border-white/15 text-xs font-bold text-platinum-300 hover:text-white">Sign Out</button>
+          </div>
+        </div>
+        <div class="bg-obsidian-900 border border-white/10 rounded-2xl p-6"><h4 class="font-bold text-white text-lg mb-4">My Reservations &amp; Onboarding Links</h4><div id="accBookingsList" class="space-y-3 text-sm"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: CLIENT ONBOARDING (/new-customer?token=...) -->
+  <section id="view_new_customer" class="hidden py-12 min-h-[80vh] bg-obsidian-950">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="onbInvalid" class="hidden bg-obsidian-900 border border-red-500/40 rounded-2xl p-8 text-center space-y-4">
+        <h2 class="font-serif text-3xl font-bold text-white">Invalid or Expired Onboarding Link</h2>
+        <p class="text-sm text-platinum-400">This <strong>/new-customer</strong> document &amp; contract link is invalid or the deposit is not verified yet. Contact VNX Dispatch: <strong>+254 794 519 404</strong>.</p>
+        <button onclick="navigateTo('home')" class="px-5 py-2.5 rounded-xl bg-gold-500 text-black font-bold text-sm">Return Home</button>
+      </div>
+      <div id="onbValidContainer" class="hidden space-y-6">
+        <div class="bg-obsidian-900 border border-gold-500/35 rounded-2xl p-6">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">VNX Client Onboarding • /new-customer</span>
+          <h2 class="font-serif text-3xl font-bold text-white mt-1">Document Submission &amp; Rental Contract</h2>
+          <div id="onbBookingBanner" class="mt-4 bg-black border border-white/10 rounded-xl p-4 text-xs sm:text-sm text-platinum-200 space-y-1"></div>
+        </div>
+        <form id="onbForm" onsubmit="submitOnboarding(event)" class="space-y-6">
+          <div class="bg-obsidian-900 border border-white/10 rounded-2xl p-6 space-y-4">
+            <h3 class="font-bold text-white text-base">1. Driver &amp; Emergency Contact Details</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="onbFullName" required placeholder="Full Legal Name *" class="px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+              <input id="onbIdNumber" required placeholder="National ID / Passport Number *" class="px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+              <input id="onbDlNumber" required placeholder="Driving License Number *" class="px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+              <input id="onbDlExpiry" required type="date" title="DL Expiry Date" class="px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+              <input id="onbAddress" required placeholder="Residential Address / Estate / Hotel *" class="px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white sm:col-span-2" />
+              <input id="onbKinName" required placeholder="Next of Kin Full Name *" class="px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+              <input id="onbKinPhone" required placeholder="Next of Kin Phone Number *" class="px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+            </div>
+          </div>
+          <div class="bg-obsidian-900 border border-white/10 rounded-2xl p-6 space-y-4">
+            <h3 class="font-bold text-white text-base">2. Submit Required Verification Documents</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+              <label class="block bg-black border border-white/15 rounded-xl p-3.5 cursor-pointer hover:border-gold-500/50"><span class="block font-bold text-gold-400 mb-1">National ID / Passport (Front) *</span><input type="file" accept="image/*,.pdf" required onchange="readFileAsDataUrl(this,'docIdFront')" class="text-platinum-400 w-full" /></label>
+              <label class="block bg-black border border-white/15 rounded-xl p-3.5 cursor-pointer hover:border-gold-500/50"><span class="block font-bold text-gold-400 mb-1">National ID / Passport (Back) *</span><input type="file" accept="image/*,.pdf" required onchange="readFileAsDataUrl(this,'docIdBack')" class="text-platinum-400 w-full" /></label>
+              <label class="block bg-black border border-white/15 rounded-xl p-3.5 cursor-pointer hover:border-gold-500/50"><span class="block font-bold text-gold-400 mb-1">Driving License (Front) *</span><input type="file" accept="image/*,.pdf" required onchange="readFileAsDataUrl(this,'docDlFront')" class="text-platinum-400 w-full" /></label>
+              <label class="block bg-black border border-white/15 rounded-xl p-3.5 cursor-pointer hover:border-gold-500/50"><span class="block font-bold text-gold-400 mb-1">Live Selfie Holding ID/DL *</span><input type="file" accept="image/*" required onchange="readFileAsDataUrl(this,'docSelfie')" class="text-platinum-400 w-full" /></label>
+            </div>
+          </div>
+          <div class="bg-obsidian-900 border border-gold-500/30 rounded-2xl p-6 space-y-4">
+            <h3 class="font-bold text-white text-base">3. Rental Agreement &amp; Digital Signature</h3>
+            <div id="contractTermsText" class="bg-black border border-white/10 rounded-xl p-4 text-xs text-platinum-300 space-y-2 max-h-48 overflow-y-auto leading-relaxed"></div>
+            <div>
+              <div class="flex items-center justify-between mb-1.5"><label class="text-xs font-bold text-gold-400">Draw Your Signature Below *</label><button type="button" onclick="clearSigPad()" class="text-xs text-platinum-400 hover:text-white underline">Clear Signature</button></div>
+              <canvas id="sigCanvas" width="600" height="160" class="sig-pad w-full h-40 bg-white rounded-xl border-2 border-gold-500/50"></canvas>
+            </div>
+            <label class="flex items-start gap-2.5 text-xs text-platinum-200 cursor-pointer"><input id="onbAgree" type="checkbox" required class="mt-0.5 accent-gold-500" /><span>I confirm all uploaded documents are genuine and I agree to the VNX Rental Agreement terms above.</span></label>
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-black font-extrabold text-sm">Submit Documents &amp; Sign Contract</button>
+          </div>
+        </form>
+        <div id="onbCompleteBox" class="hidden bg-obsidian-900 border border-gold-500 rounded-2xl p-8 text-center space-y-4">
+          <div class="text-4xl">✓</div>
+          <h3 class="font-serif text-3xl font-bold text-gold-400">Documents Verified &amp; Contract Signed!</h3>
+          <p class="text-sm text-platinum-300">Your signed agreement and verification documents have been recorded with VNX Drive &amp; Concierge.</p>
+          <div class="flex flex-wrap justify-center gap-3 pt-2"><button onclick="window.print()" class="px-5 py-2.5 rounded-xl border border-gold-500/50 text-gold-400 text-sm font-bold">Print / Save PDF</button><button onclick="navigateTo('home')" class="px-5 py-2.5 rounded-xl bg-gold-500 text-black text-sm font-bold">Done</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: ADMIN PORTAL -->
+  <section id="view_admin" class="hidden py-12 min-h-[80vh] bg-obsidian-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="adminGate" class="max-w-md mx-auto bg-obsidian-900 border border-gold-500/35 rounded-2xl p-6 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-400">VNX Operations</span>
+        <h2 class="font-serif text-2xl font-bold text-white">Admin Portal Sign In</h2>
+        <p class="text-xs text-platinum-400">Demo Passcode: <code class="text-gold-300">VNXADMIN2026</code></p>
+        <input id="adminPinInput" type="password" placeholder="Enter Admin Passcode" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+        <button onclick="unlockAdmin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold-600 to-gold-500 text-black font-bold text-sm">Unlock Admin Dashboard</button>
+      </div>
+      <div id="adminDashboard" class="hidden space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+          <div><span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">VNX Control Center</span><h2 class="font-serif text-3xl font-bold text-white">Clients, Ratings &amp; /new-customer Link Generator</h2></div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="switchAdminTab('bookings')" id="admTabBookings" class="px-4 py-2 rounded-xl text-xs font-bold bg-gold-500 text-black">Bookings &amp; Onboarding Links</button>
+            <button onclick="switchAdminTab('clients')" id="admTabClients" class="px-4 py-2 rounded-xl text-xs font-bold bg-obsidian-900 border border-white/15 text-platinum-300">Clients &amp; Rating Criteria</button>
+            <button onclick="switchAdminTab('supabase')" id="admTabSupabase" class="px-4 py-2 rounded-xl text-xs font-bold bg-obsidian-900 border border-white/15 text-platinum-300">Connect Supabase</button>
+          </div>
+        </div>
+        <div id="admPaneBookings" class="space-y-4"><div id="adminBookingsList" class="space-y-4"></div></div>
+        <div id="admPaneClients" class="hidden space-y-6">
+          <div class="bg-obsidian-900 border border-gold-500/25 rounded-2xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-white text-sm uppercase tracking-wider">Client Rating Criteria Master List</h3>
+              <form onsubmit="addNewCriterion(event)" class="flex gap-2">
+                <input id="newCritInput" required placeholder="Add criterion (e.g. Off-Road Care)" class="px-3 py-1.5 rounded-lg bg-black border border-white/15 text-xs text-white" />
+                <button type="submit" class="px-3 py-1.5 rounded-lg bg-gold-500 text-black text-xs font-bold">+ Add Criterion</button>
+              </form>
+            </div>
+            <div id="criteriaPills" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div id="adminClientsList" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+        </div>
+        <div id="admPaneSupabase" class="hidden bg-obsidian-900 border border-white/10 rounded-2xl p-6 max-w-2xl space-y-4">
+          <h3 class="font-serif text-2xl font-bold text-white">Supabase Live Connection</h3>
+          <p class="text-xs text-platinum-400">Paste your Supabase Project URL and Anon Key below (after running <code>supabase-schema.sql</code>) to persist data in PostgreSQL.</p>
+          <input id="sbUrlInput" placeholder="https://your-project.supabase.co" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+          <input id="sbKeyInput" placeholder="Your Supabase Anon Key" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+          <button onclick="saveSupabaseConfig()" class="px-5 py-2.5 rounded-xl bg-gold-500 text-black font-bold text-sm">Save &amp; Connect Supabase</button>
+          <div id="sbStatus" class="text-xs text-gold-300"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-black border-t border-gold-500/20 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <div class="font-serif text-xl font-bold text-white">VNX <span class="text-gold-400">DRIVE &amp; CONCIERGE</span></div>
+        <p class="text-xs text-gold-400/90 tracking-widest uppercase mt-1">Driven by Excellence. Defined by Service.</p>
+        <p class="text-xs text-platinum-400 mt-2">Kenya • @vnxdrive.ke • vnxdrive.ke</p>
+      </div>
+      <div class="space-y-2 text-sm">
+        <a href="tel:+254794519404" class="block text-white font-bold hover:text-gold-400">📞 +254 794 519 404</a>
+        <a href="https://wa.me/254794519404" target="_blank" class="inline-block text-xs font-bold text-black bg-gold-500 hover:bg-gold-400 px-4 py-2 rounded-lg">DM / WhatsApp for Bookings →</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: Vehicle Capabilities & 3D -->
+  <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-obsidian-900 border border-gold-500/35 rounded-2xl max-w-2xl w-full overflow-hidden my-8 shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-black">
+        <div><span id="infoCat" class="text-[11px] font-bold uppercase tracking-wider text-gold-400"></span><h3 id="infoTitle" class="text-xl font-bold text-white"></h3></div>
+        <button onclick="closeInfoModal()" class="text-platinum-400 hover:text-white text-xl px-2">✕</button>
+      </div>
+      <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-platinum-400">Vehicle Visual:</span>
+          <div class="inline-flex bg-black border border-white/15 rounded-lg p-1">
+            <button id="mTabPhoto" onclick="switchModalVisual('photo')" class="px-3 py-1 rounded text-xs font-bold bg-gold-500 text-black">Actual Photo</button>
+            <button id="mTab3D" onclick="switchModalVisual('3d')" class="px-3 py-1 rounded text-xs font-bold text-platinum-400">3D Showroom</button>
+          </div>
+        </div>
+        <div id="infoVisualBox" class="rounded-xl overflow-hidden border border-white/10 h-60 bg-obsidian-950"></div>
+        <div id="infoBars" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        <div id="infoSpecs" class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs"></div>
+        <div id="infoDetails" class="bg-black/60 border border-gold-500/25 rounded-xl p-4 text-xs space-y-1.5 text-platinum-200"></div>
+      </div>
+      <div class="px-6 py-4 bg-black border-t border-white/10 flex justify-between items-center">
+        <div id="infoRate" class="text-base font-bold text-white"></div>
+        <button id="infoReserveBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-600 to-gold-500 text-black text-sm font-bold">Reserve This Vehicle →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Reserve -->
+  <div id="resModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-obsidian-900 border border-gold-500/35 rounded-2xl max-w-lg w-full overflow-hidden my-8 shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-black">
+        <div><span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">VNX Instant Booking</span><h3 id="resTitle" class="text-lg font-bold text-white"></h3></div>
+        <button onclick="closeResModal()" class="text-platinum-400 hover:text-white text-xl px-2">✕</button>
+      </div>
+      <form onsubmit="submitRes(event)" class="p-6 space-y-4">
+        <div id="resSummary" class="bg-black border border-gold-500/25 rounded-xl p-4 text-xs sm:text-sm space-y-1.5"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="rName" required placeholder="Full Name *" class="px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+          <input id="rPhone" required placeholder="Phone / WhatsApp *" class="px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="rEmail" required type="email" placeholder="Email Address *" class="px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+          <select id="rPay" class="px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white"><option value="M-Pesa">M-Pesa (STK / Till)</option><option value="Card">Visa / Mastercard</option><option value="Bank Transfer">Bank Transfer</option></select>
+        </div>
+        <input id="rNotes" placeholder="Pickup Spot / Flight Number / Concierge Notes" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+        <div id="rDoneBox" class="hidden bg-gold-500/10 border border-gold-500/40 rounded-xl p-4 text-xs sm:text-sm space-y-2">
+          <div class="font-bold text-gold-300">Booking Reference: <span id="rRef"></span></div>
+          <p class="text-xs text-platinum-300">Saved! Once your 20% deposit is confirmed, our Admin will send your private <strong>/new-customer</strong> document &amp; contract link.</p>
+          <a id="rWaLink" href="#" target="_blank" class="inline-block bg-gold-500 hover:bg-gold-400 text-black font-bold px-4 py-2.5 rounded-xl">Confirm via WhatsApp (+254 794 519 404) →</a>
+        </div>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeResModal()" class="px-4 py-2.5 rounded-xl border border-white/15 text-sm text-platinum-200">Close</button>
+          <button id="rSubmitBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-600 to-gold-500 text-black text-sm font-bold">Confirm &amp; Lock Vehicle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Rate Client -->
+  <div id="rateClientModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-obsidian-900 border border-gold-500/40 rounded-2xl max-w-xl w-full overflow-hidden my-8 shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-black">
+        <div><span class="text-[11px] font-bold uppercase text-gold-400">Client Rating &amp; Criteria</span><h3 id="rcTitle" class="text-lg font-bold text-white"></h3></div>
+        <button onclick="document.getElementById('rateClientModal').classList.add('hidden');document.getElementById('rateClientModal').classList.remove('flex')" class="text-platinum-400 hover:text-white">✕</button>
+      </div>
+      <div class="p-6 space-y-5 max-h-[78vh] overflow-y-auto">
+        <form onsubmit="addClientRating(event)" class="bg-black border border-white/10 rounded-xl p-4 space-y-3">
+          <div class="text-xs font-bold text-gold-400 uppercase">Add Rating Entry</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <select id="rcCriterionSelect" class="px-3 py-2 rounded-lg bg-obsidian-900 border border-white/15 text-xs text-white"></select>
+            <select id="rcScoreSelect" class="px-3 py-2 rounded-lg bg-obsidian-900 border border-white/15 text-xs text-white">
+              <option value="5">5 ★ — Exceptional</option><option value="4">4 ★ — Reliable</option><option value="3">3 ★ — Acceptable</option><option value="2">2 ★ — Caution</option><option value="1">1 ★ — High Risk / Flagged</option>
+            </select>
+          </div>
+          <input id="rcNoteInput" placeholder="Admin note (e.g. Returned Prado spotless on time)" class="w-full px-3 py-2 rounded-lg bg-obsidian-900 border border-white/15 text-xs text-white" />
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-gold-500 text-black font-bold text-xs">Add Criterion Rating</button>
+        </form>
+        <div><div class="text-xs font-bold uppercase text-platinum-400 mb-2">Logged Criteria Ratings</div><div id="rcHistoryList" class="space-y-2"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Inspect Docs -->
+  <div id="inspectDocsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-obsidian-900 border border-gold-500/40 rounded-2xl max-w-2xl w-full overflow-hidden my-8">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-black">
+        <h3 id="idTitle" class="text-lg font-bold text-white">Client Verification &amp; Signed Contract</h3>
+        <button onclick="document.getElementById('inspectDocsModal').classList.add('hidden');document.getElementById('inspectDocsModal').classList.remove('flex')" class="text-platinum-400 hover:text-white">✕</button>
+      </div>
+      <div id="idBody" class="p-6 space-y-4 max-h-[75vh] overflow-y-auto text-xs"></div>
+    </div>
+  </div>
+
+  <script>
+    const memStore = {};
+    function safeGet(k, fb = null) { try { const v = localStorage.getItem(k); return v !== null ? v : (memStore[k] ?? fb); } catch { return memStore[k] ?? fb; } }
+    function safeSet(k, v) { memStore[k] = v; try { localStorage.setItem(k, v); } catch {} }
+    function safeRemove(k) { delete memStore[k]; try { localStorage.removeItem(k); } catch {} }
+    function safeSessionGet(k) { try { return sessionStorage.getItem(k); } catch { return memStore['__s_' + k] || null; } }
+    function safeSessionSet(k, v) { memStore['__s_' + k] = v; try { sessionStorage.setItem(k, v); } catch {} }
+
+    let SUPABASE_URL = safeGet('vnx_sb_url', '') || '';
+    let SUPABASE_ANON_KEY = safeGet('vnx_sb_key', '') || '';
+    const ADMIN_PASSCODE = 'VNXADMIN2026';
+
+    function getSb() { try { if (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) return window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch {} return null; }
+
+    const vehicles = [
+      { id:'s_class', name:'Mercedes-Benz S-Class (W222)', category_label:'Ultra-Luxury Flagship', filter_category:'Luxury', terrain_type:'city_highway', cities:['Nairobi','Mombasa','Nakuru','Eldoret'], daily_rate:45000, chauffeur_extra:6000, body_type:'sedan', paint_hex:'#0b0b0e', badge:'VIP Chauffeur Flagship', image_url:'https://upload.wikimedia.org/wikipedia/commons/9/92/Mercedes_s-class_w222_black_%281%29.jpg', capabilities:{ drivetrain:'4MATIC All-Wheel Drive', terrain:'Executive Urban & Highway', clearance:'135 mm (AIRMATIC Lift)', engine:'3.0L / 4.7L V8 BiTurbo', transmission:'9G-Tronic Automatic', seats:'4–5 Executive Leather', luggage:'3 Large Suitcases', extras:'Rear Massage Seats, Ambient LED, Wi-Fi', tarmacScore:100, gravelScore:30, safariScore:10 }, details:{ mileage:'200 km/day (JKIA VIP incl.)', fuelPolicy:'Full-to-Full', insurance:'Executive Comprehensive Cover', requirements:'Chauffeured standard • Corporate & Diplomatic ready', bestFor:'Heads of state, C-suite roadshows, weddings & JKIA VIP arrivals.' } },
+      { id:'range_rover', name:'Range Rover Autobiography (L405)', category_label:'Flagship Luxury SUV', filter_category:'Luxury', terrain_type:'4x4_safari', cities:['Nairobi','Nakuru','Eldoret','Mombasa','Diani'], daily_rate:42000, chauffeur_extra:6000, body_type:'suv', paint_hex:'#141418', badge:'Terrain Response 4WD', image_url:'https://upload.wikimedia.org/wikipedia/commons/a/a2/2019_Land_Rover_Range_Rover_Autobiography_SDV8_Automatic_4.4_Front.jpg', capabilities:{ drivetrain:'Full-Time 4WD + Terrain Response 2', terrain:'VIP City, Highlands & Lodges', clearance:'220–295 mm (Air Susp.)', engine:'4.4L SDV8 Twin-Turbo Diesel', transmission:'8-Speed Automatic', seats:'5 Semi-Aniline Leather', luggage:'5 Large Suitcases', extras:'Meridian Audio, Coolbox, Panoramic Roof', tarmacScore:98, gravelScore:95, safariScore:88 }, details:{ mileage:'250 km/day', fuelPolicy:'Full-to-Full', insurance:'Executive Comprehensive Cover', requirements:'Chauffeured preferred • Vetted Self-Drive (28+ yrs)', bestFor:'Luxury lodge transfers, diplomatic escorts & grand occasions.' } },
+      { id:'lc200_v8', name:'Toyota Land Cruiser LC200 V8', category_label:'VIP Executive 4x4', filter_category:'SUV', terrain_type:'4x4_safari', cities:['Nairobi','Nakuru','Eldoret','Mombasa','Kisumu'], daily_rate:28000, chauffeur_extra:5000, body_type:'4x4', paint_hex:'#1f2328', badge:'Twin-Turbo V8 • KDSS', image_url:'https://upload.wikimedia.org/wikipedia/commons/7/7c/Toyota_Land_Cruiser_4x4_VXR_LC200_2019.jpg', capabilities:{ drivetrain:'Full-Time 4WD + Diff Lock + 4L', terrain:'Executive Highway & Off-Road', clearance:'230 mm', engine:'4,500cc Twin-Turbo V8 Diesel', transmission:'6-Speed Automatic', seats:'7 Leather Seats', luggage:'5 Large Bags', extras:'Multi-Terrain Select, Coolbox, Sunroof', tarmacScore:96, gravelScore:98, safariScore:95 }, details:{ mileage:'300 km/day', fuelPolicy:'Full-to-Full', insurance:'Comprehensive All-Kenya Cover', requirements:'Min age 26 yrs • Valid DL 3+ yrs (or VNX Chauffeur)', bestFor:'Executive upcountry travel, protocol convoys & luxury safaris.' } },
+      { id:'c200', name:'Mercedes-Benz C 200 (W205)', category_label:'Executive Sedan', filter_category:'Luxury', terrain_type:'city_highway', cities:['Nairobi','Nakuru','Eldoret','Mombasa'], daily_rate:18000, chauffeur_extra:4500, body_type:'sedan', paint_hex:'#d4d4d8', badge:'AMG Line • Airport Favorite', image_url:'https://upload.wikimedia.org/wikipedia/commons/b/ba/Mercedes-Benz_C_200_4MATIC_AVANTGARDE_%28W205%29_front.jpg', capabilities:{ drivetrain:'RWD / 4MATIC', terrain:'Executive Urban & Highway', clearance:'140 mm', engine:'2,000cc Turbo Petrol', transmission:'9G-Tronic Automatic', seats:'5 Leather Seats', luggage:'3 Suitcases', extras:'LED High Performance, Burmester Audio', tarmacScore:100, gravelScore:35, safariScore:10 }, details:{ mileage:'200 km/day', fuelPolicy:'Full-to-Full', insurance:'Executive Comprehensive Cover', requirements:'Min age 25 yrs • Valid DL 3+ yrs', bestFor:'Business meetings, airport transfers & bespoke bridal convoys.' } },
+      { id:'alphard', name:'Toyota Alphard Executive Lounge', category_label:'VIP Business Van', filter_category:'Minivan', terrain_type:'city_highway', cities:['Nairobi','Mombasa','Diani','Nakuru','Eldoret'], daily_rate:16000, chauffeur_extra:4000, body_type:'van', paint_hex:'#0f0f12', badge:'Captain Chairs • 7-Seater', image_url:'https://upload.wikimedia.org/wikipedia/commons/2/29/Toyota_Alphard_AH30_Black_%281%29.jpg', capabilities:{ drivetrain:'2WD / E-Four AWD', terrain:'Smooth Highway & Resorts', clearance:'160 mm', engine:'2,500cc / 3,500cc V6 Petrol', transmission:'Automatic', seats:'7 Captain Seats', luggage:'6 Suitcases', extras:'Power Ottoman Seats, Dual Sliding Doors', tarmacScore:96, gravelScore:45, safariScore:15 }, details:{ mileage:'250 km/day', fuelPolicy:'Full-to-Full', insurance:'PSV Executive & Concierge Cover', requirements:'Chauffeured or vetted Self-Drive (25+ yrs)', bestFor:'Delegation shuttles, family VIP arrivals & coastal transfers.' } },
+      { id:'prado_j150', name:'Toyota Land Cruiser Prado J150', category_label:'Premium 4x4 SUV', filter_category:'SUV', terrain_type:'4x4_safari', cities:['Nairobi','Nakuru','Eldoret','Mombasa','Kisumu','Diani'], daily_rate:15000, chauffeur_extra:4500, body_type:'4x4', paint_hex:'#27272a', badge:'Full-Time 4WD • Diff Lock', image_url:'https://upload.wikimedia.org/wikipedia/commons/0/0d/Toyota_Land_Cruiser_Prado_J150_4.0_VX_2020.jpg', capabilities:{ drivetrain:'Full-Time 4WD + 4L + Diff Lock', terrain:'All-Weather Parks & Highways', clearance:'220 mm', engine:'2,800cc / 3.0L Turbo Diesel', transmission:'Automatic', seats:'7 Seats', luggage:'5 Large Bags', extras:'Crawl Control, Dual Tank, KWS Ready', tarmacScore:92, gravelScore:98, safariScore:92 }, details:{ mileage:'300 km/day', fuelPolicy:'Full-to-Full', insurance:'Comprehensive Cover + 24/7 Rescue', requirements:'Min age 25 yrs • Valid DL 3+ yrs', bestFor:'Maasai Mara, Naivasha, Rift Valley & executive upcountry drives.' } },
+      { id:'safari_j70', name:'Toyota Land Cruiser J70 Safari', category_label:'Expedition & Safari 4x4', filter_category:'Safari', terrain_type:'4x4_safari', cities:['Nairobi','Nakuru','Eldoret','Mombasa'], daily_rate:28000, chauffeur_extra:4500, body_type:'safari', paint_hex:'#b49463', badge:'Pop-Up Roof • Snorkel', image_url:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Toyota_Land_Cruiser_%28J7%2C_Facelift%29_%E2%80%93_Frontansicht%2C_3._M%C3%A4rz_2014%2C_D%C3%BCsseldorf.jpg/1280px-Toyota_Land_Cruiser_%28J7%2C_Facelift%29_%E2%80%93_Frontansicht%2C_3._M%C3%A4rz_2014%2C_D%C3%BCsseldorf.jpg', capabilities:{ drivetrain:'Heavy-Duty 4x4 + F/R Diff Locks', terrain:'Extreme Bush & River Crossings', clearance:'255 mm', engine:'4,200cc 1HZ / 4.5L V8 Diesel', transmission:'5-Speed Manual Heavy Duty', seats:'7 Window Seats + Guide', luggage:'7 Duffels + Roof Rack', extras:'Pop-Up Roof, Snorkel, Fridge, 220V Inverter', tarmacScore:75, gravelScore:100, safariScore:100 }, details:{ mileage:'300 km/day • 24/7 Bush Recovery', fuelPolicy:'Full-to-Full or All-Inclusive', insurance:'PSV Safari & Park Compliant', requirements:'KPSGA-certified Safari Driver-Guide available', bestFor:'Photographic safaris in Maasai Mara, Samburu, Amboseli & Tsavo.' } },
+      { id:'hilux_4x4', name:'Toyota Hilux Double Cab 4x4', category_label:'Utility & Expedition 4x4', filter_category:'Pickup', terrain_type:'4x4_safari', cities:['Nairobi','Nakuru','Eldoret','Mombasa','Kisumu'], daily_rate:14500, chauffeur_extra:4000, body_type:'pickup', paint_hex:'#2b2d31', badge:'286mm Clearance • 1-Ton', image_url:'https://upload.wikimedia.org/wikipedia/commons/f/fd/2020_Toyota_Hilux_Revo_4x4_Double-Cab_2.8_Rocco.jpg', capabilities:{ drivetrain:'Part-Time 4WD + Rear Diff Lock', terrain:'Fieldwork & Rough Terrain', clearance:'286 mm', engine:'2,800cc GD-6 Turbo Diesel', transmission:'Automatic / Manual', seats:'5 Seats', luggage:'1,000 kg Cargo Bed', extras:'3,500 kg Towing, Canopy Opt.', tarmacScore:84, gravelScore:98, safariScore:90 }, details:{ mileage:'300 km/day', fuelPolicy:'Full-to-Full', insurance:'Comprehensive Field Cover', requirements:'Min age 25 yrs • Valid DL 3+ yrs', bestFor:'NGO fieldwork, engineering site visits & overland camping.' } },
+      { id:'cx5', name:'Mazda CX-5 (KF) AWD', category_label:'Executive Compact SUV', filter_category:'SUV', terrain_type:'awd_gravel', cities:['Nairobi','Nakuru','Eldoret','Mombasa','Diani','Kisumu'], daily_rate:8500, chauffeur_extra:3500, body_type:'suv', paint_hex:'#475569', badge:'i-Activ AWD • Refined', image_url:'https://upload.wikimedia.org/wikipedia/commons/d/d0/Mazda_CX-5_%28KF%29_Facelift_1X7A6070.jpg', capabilities:{ drivetrain:'i-Activ All-Wheel Drive', terrain:'Highway & Light Gravel', clearance:'195 mm', engine:'2,200cc Diesel / 2.0L Petrol', transmission:'6-Speed Automatic', seats:'5 Seats', luggage:'4 Large Bags', extras:'Leather Trim, HUD, Reverse Cam', tarmacScore:95, gravelScore:80, safariScore:55 }, details:{ mileage:'250 km/day', fuelPolicy:'Full-to-Full', insurance:'Comprehensive Cover', requirements:'Min age 24 yrs • Valid DL 2+ yrs', bestFor:'Stylish upcountry drives, Naivasha retreats & daily executive use.' } },
+      { id:'xtrail', name:'Nissan X-Trail (T32) 4WD', category_label:'Versatile Crossover SUV', filter_category:'SUV', terrain_type:'awd_gravel', cities:['Nairobi','Nakuru','Eldoret','Mombasa','Diani','Kisumu'], daily_rate:7500, chauffeur_extra:3500, body_type:'suv', paint_hex:'#a1a1aa', badge:'Selectable 4WD Lock', image_url:'https://upload.wikimedia.org/wikipedia/commons/0/0f/2016_Nissan_Rogue_SV_in_Brilliant_Silver%2C_front_left%2C_2021-04-13.jpg', capabilities:{ drivetrain:'Selectable 4WD Lock', terrain:'Tarmac, Gravel & Park Tracks', clearance:'210 mm', engine:'2,000cc Petrol', transmission:'Automatic CVT', seats:'5 Seats', luggage:'4 Large Bags', extras:'Hill Descent, Roof Rails, Dual A/C', tarmacScore:90, gravelScore:85, safariScore:65 }, details:{ mileage:'250 km/day', fuelPolicy:'Full-to-Full', insurance:'Comprehensive Cover', requirements:'Min age 24 yrs • Valid DL 2+ yrs', bestFor:'Lake Nakuru visits, family road trips & weekend escapes.' } },
+      { id:'axio', name:'Toyota Corolla Axio Hybrid', category_label:'Business Economy Sedan', filter_category:'Economy', terrain_type:'city_highway', cities:['Nairobi','Nakuru','Eldoret','Mombasa','Diani','Kisumu'], daily_rate:4500, chauffeur_extra:3000, body_type:'sedan', paint_hex:'#d4d4d8', badge:'22 km/L Hybrid • Reliable', image_url:'https://upload.wikimedia.org/wikipedia/commons/4/47/Toyota_Corolla_Axio_Hybrid_%2715_%281%29.jpg', capabilities:{ drivetrain:'2WD Front-Wheel Drive', terrain:'Urban & Paved Highways', clearance:'165 mm', engine:'1,500cc Hybrid / VVT-i', transmission:'Automatic CVT', seats:'5 Seats', luggage:'3 Large Bags', extras:'Dual Climate Control, Large Trunk', tarmacScore:95, gravelScore:58, safariScore:20 }, details:{ mileage:'250 km/day', fuelPolicy:'Full-to-Full', insurance:'Comprehensive Cover', requirements:'Min age 23 yrs • Valid DL 2+ yrs', bestFor:'Daily business commutes & economical inter-city trips.' } },
+      { id:'demio', name:'Mazda Demio / Mazda2 Skyactiv', category_label:'Urban Compact', filter_category:'Economy', terrain_type:'city_highway', cities:['Nairobi','Nakuru','Eldoret','Mombasa','Diani','Kisumu'], daily_rate:4000, chauffeur_extra:3000, body_type:'sedan', paint_hex:'#991b1b', badge:'Instant Book • City Agile', image_url:'https://upload.wikimedia.org/wikipedia/commons/8/82/Mazda_DEMIO_XD_%28DJ%29_front.JPG', capabilities:{ drivetrain:'2WD Front-Wheel Drive', terrain:'Urban & Smooth Highway', clearance:'150 mm', engine:'1,300cc / 1.5L Skyactiv', transmission:'6-Speed Automatic', seats:'5 Seats', luggage:'2 Medium Bags', extras:'Bluetooth, Reverse Cam, Push Start', tarmacScore:95, gravelScore:45, safariScore:15 }, details:{ mileage:'200 km/day', fuelPolicy:'Full-to-Full', insurance:'Comprehensive Cover', requirements:'Min age 23 yrs • Valid DL 2+ yrs', bestFor:'Solo executives, city errands & short-stay airport hops.' } }
+    ];
+
+    const DEFAULT_CRITERIA = ['Punctuality (On-Time Pickup & Return)', 'Vehicle Care & Cleanliness', 'Payment & Deposit Reliability', 'Communication & Conduct', 'Traffic, Fuel & Mileage Compliance'];
+    function loadStore(k, fb) { try { const v = safeGet(k); return v ? JSON.parse(v) : fb; } catch { return fb; } }
+    function saveStore(k, v) { safeSet(k, JSON.stringify(v)); }
+
+    let criteriaList = loadStore('vnx_criteria', DEFAULT_CRITERIA);
+    let clientsList = loadStore('vnx_clients', [
+      { id: 'c_demo1', full_name: 'Wanjiru Kamau', email: 'wanjiru@example.com', phone: '+254712345678', id_number: '31884512', password: 'password', ratings: [{ id: 'r1', criterion: 'Punctuality (On-Time Pickup & Return)', score: 5, note: 'Returned Prado 15 mins early' }, { id: 'r2', criterion: 'Vehicle Care & Cleanliness', score: 5, note: 'Immaculate interior' }] },
+      { id: 'c_demo2', full_name: 'David Ochieng', email: 'david@example.com', phone: '+254722987654', id_number: '29441209', password: 'password', ratings: [{ id: 'r3', criterion: 'Payment & Deposit Reliability', score: 5, note: 'Prompt M-Pesa deposit' }] }
+    ]);
+    let bookingsList = loadStore('vnx_bookings', [
+      { id: 'b_demo1', booking_ref: 'VNX-8420', vehicle_id: 'prado_j150', vehicle_name: 'Toyota Land Cruiser Prado J150', rental_mode: 'self_drive', pickup_city: 'Nairobi', return_city: 'Nairobi', pickup_date: '2026-11-22', return_date: '2026-11-25', total_days: 3, total_kes: 45000, deposit_kes: 9000, customer_name: 'Wanjiru Kamau', customer_phone: '+254712345678', customer_email: 'wanjiru@example.com', payment_method: 'M-Pesa', notes: 'JKIA pickup', deposit_paid: true, onboarding_token: 'VNX-ONB-8420', contract_signed: false, onboarding_data: null, status: 'deposit_paid' }
+    ]);
+
+    let currentClientSession = loadStore('vnx_session', null);
+    let adminUnlocked = safeSessionGet('vnx_admin_ok') === '1';
+    let rentalMode = 'self_drive', currentCategory = 'ALL';
+    const cardView = {}, activeScenes = [], uploadedDocs = {};
+    let currentInfoVehicle = null, currentResVehicle = null, activeRateClientId = null, activeOnboardingBooking = null;
+
+    function kes(n) { return 'KES ' + Number(n).toLocaleString('en-KE'); }
+    function calcAvgRating(c) { return (!c.ratings || !c.ratings.length) ? 'Unrated' : (c.ratings.reduce((a, b) => a + Number(b.score), 0) / c.ratings.length).toFixed(1) + ' ★'; }
+
+    function navigateTo(view, params = {}) {
+      ['view_home', 'view_account', 'view_new_customer', 'view_admin'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      if (view === 'home') {
+        document.getElementById('view_home').classList.remove('hidden');
+        if (window.location.protocol.startsWith('http')) { try { window.history.replaceState({}, '', '/'); } catch {} }
+      } else if (view === 'account') {
+        document.getElementById('view_account').classList.remove('hidden');
+        renderAccountView();
+      } else if (view === 'new_customer') {
+        document.getElementById('view_new_customer').classList.remove('hidden');
+        renderNewCustomerView(params.token);
+      } else if (view === 'admin') {
+        document.getElementById('view_admin').classList.remove('hidden');
+        renderAdminView();
+      }
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch {}
+    }
+
+    function checkUrlRoute() {
+      const path = window.location.pathname || '', hash = window.location.hash || '';
+      let token = new URLSearchParams(window.location.search || '').get('token');
+      if (!token && hash.includes('token=')) token = new URLSearchParams(hash.split('?')[1] || '').get('token');
+      if (path.includes('new-customer') || hash.includes('new-customer') || token) navigateTo('new_customer', { token });
+      else if (path.includes('admin') || hash.includes('admin')) navigateTo('admin');
+      else if (path.includes('account') || hash.includes('account')) navigateTo('account');
+      else document.getElementById('view_home').classList.remove('hidden');
+    }
+
+    function getTripDays() {
+      const p = new Date(document.getElementById('pickupDate').value), r = new Date(document.getElementById('returnDate').value);
+      if (isNaN(p) || isNaN(r)) return 3;
+      const d = Math.ceil((r - p) / 86400000);
+      return d > 0 ? d : 1;
+    }
+
+    function effectiveDaily(v) {
+      if (rentalMode === 'self_drive') return v.daily_rate;
+      if (rentalMode === 'chauffeured') return v.daily_rate + v.chauffeur_extra;
+      return v.daily_rate + v.chauffeur_extra + 2500;
+    }
+
+    function setMode(m) {
+      rentalMode = m;
+      ['self_drive', 'chauffeured', 'concierge'].forEach(k => {
+        document.getElementById('btn_' + k).className = k === m ? 'px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-gradient-to-r from-gold-600 to-gold-500 text-black shadow' : 'px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-platinum-400 hover:text-white';
+      });
+      document.getElementById('modeNote').textContent = m === 'self_drive' ? 'Self Drive: Valid Driving License (2+ yrs) & ID/Passport required' : m === 'chauffeured' ? 'Chauffeured: Vetted VNX executive driver included' : 'VIP Concierge: Dedicated chauffeur + JKIA meet-and-greet + bespoke itinerary';
+      renderFleet();
+    }
+
+    function handleSearch(e) { e.preventDefault(); document.getElementById('fleetCity').value = document.getElementById('pickupCity').value; renderFleet(); document.getElementById('fleet').scrollIntoView({ behavior: 'smooth' }); }
+
+    function renderCatTabs() {
+      const cats = ['ALL', 'Luxury', 'SUV', 'Safari', 'Minivan', 'Pickup', 'Economy'];
+      document.getElementById('catTabs').innerHTML = cats.map(c => `<button onclick="currentCategory='${c}';renderCatTabs();renderFleet();" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition ${currentCategory === c ? 'bg-gradient-to-r from-gold-600 to-gold-500 text-black' : 'bg-obsidian-900 text-platinum-400 border border-white/10 hover:border-gold-500/40 hover:text-white'}">${c === 'ALL' ? 'ALL FLEET' : c}</button>`).join('');
+    }
+
+    function cleanupScenes() { while (activeScenes.length) { const s = activeScenes.pop(); cancelAnimationFrame(s.raf); try { s.renderer.dispose(); } catch {} } }
+
+    function mount3D(containerId, bodyType, paintHex) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      if (typeof THREE === 'undefined') { el.innerHTML = '<div class="h-full flex items-center justify-center text-xs text-gold-400 p-4 text-center">3D Engine unavailable offline.</div>'; return; }
+      try {
+        const w = el.clientWidth || 340, h = el.clientHeight || 208;
+        const scene = new THREE.Scene(); scene.background = new THREE.Color(0x07070a);
+        const camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 100); camera.position.set(4.1, 1.9, 4.4); camera.lookAt(0, 0.45, 0);
+        const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setSize(w, h); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        el.innerHTML = ''; el.appendChild(renderer.domElement);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.78));
+        const key = new THREE.DirectionalLight(0xfff1d6, 2.0); key.position.set(5, 8, 5); scene.add(key);
+        const rim = new THREE.DirectionalLight(0xcbd5e1, 1.3); rim.position.set(-5, 4, -5); scene.add(rim);
+        const ped = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.7, 0.1, 40), new THREE.MeshStandardMaterial({ color: 0x0e0e13, roughness: 0.25, metalness: 0.8 })); ped.position.y = -0.05; scene.add(ped);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(2.58, 0.025, 14, 56), new THREE.MeshStandardMaterial({ color: 0xcb9f54, metalness: 0.9, roughness: 0.2 })); ring.rotation.x = Math.PI / 2; ring.position.y = 0.01; scene.add(ring);
+
+        const car = new THREE.Group();
+        const bodyMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(paintHex), metalness: 0.72, roughness: 0.24 });
+        const glassMat = new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.9, roughness: 0.1, transparent: true, opacity: 0.88 });
+        const goldMat = new THREE.MeshStandardMaterial({ color: 0xcb9f54, metalness: 0.9, roughness: 0.2 });
+        const tireMat = new THREE.MeshStandardMaterial({ color: 0x111115, roughness: 0.65 });
+        const rimMat = new THREE.MeshStandardMaterial({ color: 0xdfdfdc, metalness: 0.95, roughness: 0.15 });
+        const hlMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfef3c7, emissiveIntensity: 1.2 });
+        const tlMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, emissive: 0xef4444, emissiveIntensity: 1.1 });
+
+        const isTall = ['4x4', 'safari', 'pickup', 'suv'].includes(bodyType), isVan = bodyType === 'van';
+        const rideH = (bodyType === 'safari' || bodyType === 'pickup') ? 0.5 : isTall ? 0.44 : 0.32;
+        const bodyH = isVan ? 0.85 : isTall ? 0.62 : 0.46, bodyL = (bodyType === 'safari' || bodyType === 'van') ? 3.55 : 3.35, bodyW = 1.48;
+        const chassis = new THREE.Mesh(new THREE.BoxGeometry(bodyW, bodyH, bodyL), bodyMat); chassis.position.y = rideH + bodyH / 2; car.add(chassis);
+
+        if (bodyType === 'pickup') {
+          const cab = new THREE.Mesh(new THREE.BoxGeometry(bodyW * 0.9, 0.56, 1.45), bodyMat); cab.position.set(0, rideH + bodyH + 0.26, 0.25); car.add(cab);
+          const cg = new THREE.Mesh(new THREE.BoxGeometry(bodyW * 0.92, 0.42, 1.25), glassMat); cg.position.set(0, rideH + bodyH + 0.26, 0.25); car.add(cg);
+        } else {
+          const cLen = isVan ? 2.65 : isTall ? 2.15 : 1.78, cH = isVan ? 0.58 : isTall ? 0.54 : 0.44, cZ = isVan ? -0.05 : isTall ? -0.25 : -0.15;
+          const cab = new THREE.Mesh(new THREE.BoxGeometry(bodyW * 0.88, cH, cLen), bodyMat); cab.position.set(0, rideH + bodyH + cH / 2 - 0.02, cZ); car.add(cab);
+          const gl = new THREE.Mesh(new THREE.BoxGeometry(bodyW * 0.9, cH * 0.72, cLen * 0.92), glassMat); gl.position.set(0, rideH + bodyH + cH / 2 - 0.02, cZ); car.add(gl);
+          if (bodyType === 'safari') { const pop = new THREE.Mesh(new THREE.BoxGeometry(bodyW * 0.82, 0.1, 1.55), goldMat); pop.position.set(0, rideH + bodyH + cH + 0.12, -0.35); car.add(pop); }
+        }
+        const grille = new THREE.Mesh(new THREE.BoxGeometry(0.75, bodyH * 0.45, 0.06), goldMat); grille.position.set(0, rideH + bodyH * 0.48, bodyL / 2 + 0.01); car.add(grille);
+        [-0.54, 0.54].forEach(x => {
+          const hl = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.12, 0.06), hlMat); hl.position.set(x, rideH + bodyH * 0.56, bodyL / 2 + 0.01); car.add(hl);
+          const tl = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.12, 0.06), tlMat); tl.position.set(x, rideH + bodyH * 0.58, -bodyL / 2 - 0.01); car.add(tl);
+        });
+        const wr = isTall ? 0.37 : 0.31;
+        [[-bodyW / 2 - 0.02, 1.05], [bodyW / 2 + 0.02, 1.05], [-bodyW / 2 - 0.02, -1.05], [bodyW / 2 + 0.02, -1.05]].forEach(([wx, wz]) => {
+          const tire = new THREE.Mesh(new THREE.CylinderGeometry(wr, wr, 0.24, 22), tireMat); tire.rotation.z = Math.PI / 2; tire.position.set(wx, wr, wz); car.add(tire);
+          const rim = new THREE.Mesh(new THREE.CylinderGeometry(wr * 0.6, wr * 0.6, 0.25, 16), rimMat); rim.rotation.z = Math.PI / 2; rim.position.set(wx, wr, wz); car.add(rim);
+        });
+        scene.add(car);
+
+        let dragging = false, prevX = 0, rotY = 0.65;
+        const dom = renderer.domElement; dom.style.cursor = 'grab';
+        dom.addEventListener('pointerdown', e => { dragging = true; prevX = e.clientX; });
+        window.addEventListener('pointermove', e => { if (!dragging) return; rotY += (e.clientX - prevX) * 0.012; prevX = e.clientX; });
+        window.addEventListener('pointerup', () => { dragging = false; });
+        const badge = document.createElement('div');
+        badge.className = 'pointer-events-none absolute bottom-2 left-3 text-[10px] font-semibold tracking-wider uppercase text-gold-400 bg-black/70 px-2 py-0.5 rounded';
+        badge.textContent = '3D Showroom • Drag to Rotate';
+        el.appendChild(badge);
+        const entry = { renderer, raf: 0 };
+        function tick() { entry.raf = requestAnimationFrame(tick); if (!dragging) rotY += 0.006; car.rotation.y = rotY; renderer.render(scene, camera); }
+        tick(); activeScenes.push(entry);
+      } catch { el.innerHTML = '<div class="h-full flex items-center justify-center text-xs text-platinum-400 p-4 text-center">3D WebGL unavailable. Switch to Photo view.</div>'; }
+    }
+
+    function switchCardView(id, mode) { cardView[id] = mode; renderFleet(); }
+
+    function renderFleet() {
+      cleanupScenes();
+      const city = document.getElementById('fleetCity').value, terr = document.getElementById('terrainFilter').value, days = getTripDays();
+      const list = vehicles.filter(v => (city === 'All' || v.cities.includes(city)) && (currentCategory === 'ALL' || v.filter_category === currentCategory) && (terr === 'all' || v.terrain_type === terr));
+      document.getElementById('fleetGrid').innerHTML = list.map(v => {
+        const mode = cardView[v.id] || 'photo', daily = effectiveDaily(v), total = daily * days, dep20 = Math.round(total * 0.2);
+        return `
+          <article class="bg-obsidian-900 rounded-2xl border border-white/10 hover:border-gold-500/45 transition flex flex-col overflow-hidden shadow-xl">
+            <div class="relative bg-black border-b border-white/10">
+              <span class="absolute top-3 left-3 z-10 text-[10px] font-bold uppercase tracking-wider bg-black/80 text-gold-400 border border-gold-500/30 px-2.5 py-1 rounded-md">${v.category_label}</span>
+              <div class="absolute top-3 right-3 z-10 inline-flex bg-black/80 border border-white/15 rounded-lg p-0.5">
+                <button onclick="switchCardView('${v.id}','photo')" class="px-2 py-1 rounded text-[10px] font-bold ${mode === 'photo' ? 'bg-gold-500 text-black' : 'text-platinum-400'}">Photo</button>
+                <button onclick="switchCardView('${v.id}','3d')" class="px-2 py-1 rounded text-[10px] font-bold ${mode === '3d' ? 'bg-gold-500 text-black' : 'text-platinum-400'}">3D</button>
+              </div>
+              ${mode === 'photo' ? `<div class="h-52 w-full overflow-hidden bg-obsidian-950"><img src="${v.image_url}" alt="${v.name}" onerror="switchCardView('${v.id}','3d')" class="w-full h-full object-cover hover:scale-105 transition duration-500"/></div>` : `<div id="card3d_${v.id}" class="relative h-52 w-full bg-obsidian-950"></div>`}
+            </div>
+            <div class="p-5 space-y-4 flex-1">
+              <div><h3 class="text-lg font-bold text-white">${v.name}</h3><span class="text-[11px] text-gold-400 font-medium">${v.badge}</span></div>
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-widest text-platinum-400 mb-2">Vehicle Capabilities</div>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <div class="bg-obsidian-950 border border-white/10 rounded-lg px-2.5 py-2"><span class="block text-[10px] text-platinum-400">Drivetrain</span><strong class="text-white">${v.capabilities.drivetrain.split('+')[0]}</strong></div>
+                  <div class="bg-obsidian-950 border border-white/10 rounded-lg px-2.5 py-2"><span class="block text-[10px] text-platinum-400">Clearance</span><strong class="text-white">${v.capabilities.clearance}</strong></div>
+                  <div class="bg-obsidian-950 border border-white/10 rounded-lg px-2.5 py-2"><span class="block text-[10px] text-platinum-400">Terrain</span><strong class="text-white">${v.capabilities.terrain}</strong></div>
+                  <div class="bg-obsidian-950 border border-white/10 rounded-lg px-2.5 py-2"><span class="block text-[10px] text-platinum-400">Capacity</span><strong class="text-white">${v.capabilities.seats}</strong></div>
+                </div>
+              </div>
+              <div class="text-xs bg-black/50 border border-gold-500/20 rounded-xl p-3 space-y-1 text-platinum-400">
+                <div class="flex justify-between"><span>Mileage:</span><strong class="text-platinum-100">${v.details.mileage.split('(')[0]}</strong></div>
+                <div class="flex justify-between"><span>Fuel &amp; Cover:</span><strong class="text-platinum-100">${v.details.fuelPolicy} • Comprehensive</strong></div>
+                <div class="flex justify-between"><span>Onboarding:</span><strong class="text-gold-300">Digital Contract Link</strong></div>
+              </div>
+            </div>
+            <div class="px-5 py-4 bg-black/70 border-t border-white/10">
+              <div class="flex items-end justify-between mb-3.5">
+                <div><div class="text-[11px] text-platinum-400">${rentalMode === 'self_drive' ? 'Self-Drive' : rentalMode === 'chauffeured' ? 'Chauffeured' : 'VIP Concierge'}</div><div class="text-xl font-extrabold text-white">${kes(daily)}<span class="text-xs font-normal text-platinum-400">/day</span></div></div>
+                <div class="text-right"><div class="text-[11px] text-platinum-400">${days}-Day Est: <strong class="text-white">${kes(total)}</strong></div><div class="text-[11px] font-bold text-gold-400">${kes(dep20)} booking deposit</div></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="openInfoModal('${v.id}')" class="py-2.5 px-3 rounded-xl border border-white/15 hover:border-gold-500/50 text-xs font-bold text-white">Capabilities &amp; Info</button>
+                <button onclick="openResModal('${v.id}')" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-gold-600 to-gold-500 text-black text-xs font-bold">Reserve Now</button>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+      list.forEach(v => { if (cardView[v.id] === '3d') mount3D('card3d_' + v.id, v.body_type, v.paint_hex); });
+    }
+
+    function openInfoModal(id) {
+      const v = vehicles.find(x => x.id === id); currentInfoVehicle = v;
+      document.getElementById('infoCat').textContent = v.category_label; document.getElementById('infoTitle').textContent = v.name;
+      document.getElementById('infoRate').textContent = kes(effectiveDaily(v)) + ' / day';
+      document.getElementById('infoBars').innerHTML = [['Tarmac & Highway', v.capabilities.tarmacScore], ['Gravel & Murram', v.capabilities.gravelScore], ['Deep Safari / Mud', v.capabilities.safariScore]].map(([l, s]) => `<div class="bg-obsidian-950 border border-white/10 rounded-xl p-3"><div class="flex justify-between text-xs font-bold mb-1.5"><span>${l}</span><span class="text-gold-400">${s}%</span></div><div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden"><div class="bg-gold-500 h-full" style="width:${s}%"></div></div></div>`).join('');
+      document.getElementById('infoSpecs').innerHTML = [['Drivetrain', v.capabilities.drivetrain], ['Engine', v.capabilities.engine], ['Clearance', v.capabilities.clearance], ['Transmission', v.capabilities.transmission], ['Seating & Bags', `${v.capabilities.seats} • ${v.capabilities.luggage}`], ['Amenities', v.capabilities.extras]].map(([k, val]) => `<div class="bg-obsidian-950 border border-white/10 rounded-xl p-2.5"><div class="text-[10px] uppercase text-platinum-400">${k}</div><div class="font-bold text-white mt-0.5">${val}</div></div>`).join('');
+      document.getElementById('infoDetails').innerHTML = `<div>• <strong class="text-gold-400">Best For:</strong> ${v.details.bestFor}</div><div>• <strong class="text-gold-400">Mileage:</strong> ${v.details.mileage}</div><div>• <strong class="text-gold-400">Fuel &amp; Cover:</strong> ${v.details.fuelPolicy} • ${v.details.insurance}</div><div>• <strong class="text-gold-400">Requirements:</strong> ${v.details.requirements}</div>`;
+      document.getElementById('infoReserveBtn').onclick = () => { closeInfoModal(); openResModal(v.id); };
+      switchModalVisual('photo');
+      const m = document.getElementById('infoModal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function switchModalVisual(mode) {
+      const box = document.getElementById('infoVisualBox'), bP = document.getElementById('mTabPhoto'), b3 = document.getElementById('mTab3D');
+      if (mode === 'photo') {
+        bP.className = 'px-3 py-1 rounded text-xs font-bold bg-gold-500 text-black'; b3.className = 'px-3 py-1 rounded text-xs font-bold text-platinum-400';
+        box.innerHTML = `<img src="${currentInfoVehicle.image_url}" alt="${currentInfoVehicle.name}" class="w-full h-full object-cover" onerror="switchModalVisual('3d')"/>`;
+      } else {
+        b3.className = 'px-3 py-1 rounded text-xs font-bold bg-gold-500 text-black'; bP.className = 'px-3 py-1 rounded text-xs font-bold text-platinum-400';
+        box.innerHTML = `<div id="modal3dCanvas" class="relative w-full h-full"></div>`;
+        mount3D('modal3dCanvas', currentInfoVehicle.body_type, currentInfoVehicle.paint_hex);
+      }
+    }
+    function closeInfoModal() { const m = document.getElementById('infoModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+    function openResModal(id) {
+      const v = vehicles.find(x => x.id === id); currentResVehicle = v;
+      const days = getTripDays(), total = effectiveDaily(v) * days, dep = Math.round(total * 0.2);
+      const city = document.getElementById('fleetCity').value === 'All' ? document.getElementById('pickupCity').value : document.getElementById('fleetCity').value;
+      document.getElementById('resTitle').textContent = v.name;
+      document.getElementById('resSummary').innerHTML = `<div class="flex justify-between"><span class="text-platinum-400">City &amp; Mode:</span><strong class="text-white">${city} • ${rentalMode.replace('_', ' ')}</strong></div><div class="flex justify-between"><span class="text-platinum-400">Dates:</span><strong class="text-white">${document.getElementById('pickupDate').value} → ${document.getElementById('returnDate').value} (${days} days)</strong></div><div class="flex justify-between"><span class="text-platinum-400">Total Estimate:</span><strong class="text-white">${kes(total)}</strong></div><div class="flex justify-between pt-2 border-t border-white/10 text-gold-400"><span>20% Booking Deposit Due:</span><strong class="text-base">${kes(dep)}</strong></div>`;
+      if (currentClientSession) { document.getElementById('rName').value = currentClientSession.full_name; document.getElementById('rPhone').value = currentClientSession.phone; document.getElementById('rEmail').value = currentClientSession.email; }
+      document.getElementById('rDoneBox').classList.add('hidden'); document.getElementById('rSubmitBtn').classList.remove('hidden');
+      const m = document.getElementById('resModal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeResModal() { const m = document.getElementById('resModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+    async function submitRes(e) {
+      e.preventDefault();
+      const ref = 'VNX-' + Math.floor(1000 + Math.random() * 9000), days = getTripDays(), total = effectiveDaily(currentResVehicle) * days, dep = Math.round(total * 0.2);
+      const city = document.getElementById('fleetCity').value === 'All' ? document.getElementById('pickupCity').value : document.getElementById('fleetCity').value;
+      const retCity = document.getElementById('returnCity').value === 'same' ? city : document.getElementById('returnCity').value;
+      const nb = { id: 'b_' + Date.now(), booking_ref: ref, vehicle_id: currentResVehicle.id, vehicle_name: currentResVehicle.name, rental_mode: rentalMode, pickup_city: city, return_city: retCity, pickup_date: document.getElementById('pickupDate').value, return_date: document.getElementById('returnDate').value, total_days: days, total_kes: total, deposit_kes: dep, customer_name: document.getElementById('rName').value, customer_phone: document.getElementById('rPhone').value, customer_email: document.getElement

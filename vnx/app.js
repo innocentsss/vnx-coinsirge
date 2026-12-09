@@ -119,24 +119,63 @@
   };
   const drawInstagramArtwork = v => {
     const canvas=$('igArtworkCanvas'); if(!canvas)return;
-    const story=$('igFormatSelect')?.value==='story', width=story?1080:1080, height=story?1920:1350;
+    const story=$('igFormatSelect')?.value==='story', width=1080, height=story?1920:1350;
     canvas.width=width;canvas.height=height;
     const ctx=canvas.getContext('2d'), features=instagramFeatureList(v).slice(0,3);
     const bg=ctx.createLinearGradient(0,0,width,height);bg.addColorStop(0,'#171717');bg.addColorStop(1,'#050505');ctx.fillStyle=bg;ctx.fillRect(0,0,width,height);
     const photo=instagramState.image;
+    const photoHeight=Math.round(height*(story?.48:.44)), margin=72;
     if(photo){
-      const scale=Math.max(width/photo.width,(story?height*.58:height*.62)/photo.height), iw=photo.width*scale, ih=photo.height*scale;
-      ctx.save();ctx.beginPath();ctx.rect(0,0,width,story?height*.58:height*.62);ctx.clip();ctx.drawImage(photo,(width-iw)/2,(story?height*.58:height*.62-ih)/2,iw,ih);ctx.restore();
-      const shade=ctx.createLinearGradient(0,0,0,story?height*.60:height*.68);shade.addColorStop(.45,'rgba(0,0,0,0)');shade.addColorStop(1,'#080808');ctx.fillStyle=shade;ctx.fillRect(0,0,width,story?height*.62:height*.68);
-    } else { ctx.fillStyle='#252525';ctx.fillRect(0,0,width,story?height*.58:height*.62);ctx.fillStyle='#c39a47';ctx.font='600 30px Arial';ctx.fillText('ADD A VEHICLE PHOTO IN MANAGE FLEET',64,story?height*.30:height*.32); }
-    const top=story?height*.60:height*.64;ctx.fillStyle='#d1ad62';ctx.font='700 32px Arial';ctx.fillText('VNX  /  DRIVE & CONCIERGE',64,top);
-    ctx.fillStyle='#ffffff';ctx.font=`700 ${story?70:76}px Arial`;wrapCanvasText(ctx,v.name||'VNX Fleet',64,top+100,width-128,story?82:90,2);
-    ctx.fillStyle='#c9c9c9';ctx.font='32px Arial';ctx.fillText(v.category_label||v.filter_category||'Available vehicle',64,top+220);
-    ctx.fillStyle='#d1ad62';ctx.font='700 42px Arial';ctx.fillText(v.daily_rate?`From KES ${Number(v.daily_rate).toLocaleString()} / day`:'Ask us for today’s rate',64,top+300);
-    ctx.fillStyle='#ffffff';ctx.font='34px Arial';features.forEach((f,i)=>{ctx.fillStyle='#d1ad62';ctx.fillText('•',70,top+390+i*64);ctx.fillStyle='#f4f4f4';wrapCanvasText(ctx,f,112,top+390+i*64,width-176,42,1);});
-    ctx.fillStyle='#d1ad62';ctx.fillRect(64,height-142,width-128,2);ctx.fillStyle='#ffffff';ctx.font='700 32px Arial';ctx.fillText(story?'TAP THE LINK TO EXPLORE':'EXPLORE THIS VEHICLE ON VNX',64,height-78);
+      const scale=Math.max(width/photo.width,photoHeight/photo.height), iw=photo.width*scale, ih=photo.height*scale;
+      ctx.save();ctx.beginPath();ctx.rect(0,0,width,photoHeight);ctx.clip();ctx.drawImage(photo,(width-iw)/2,(photoHeight-ih)/2,iw,ih);ctx.restore();
+      const shade=ctx.createLinearGradient(0,photoHeight*.55,0,photoHeight);shade.addColorStop(0,'rgba(0,0,0,0)');shade.addColorStop(1,'rgba(0,0,0,.5)');ctx.fillStyle=shade;ctx.fillRect(0,0,width,photoHeight);
+    } else {
+      ctx.fillStyle='#242424';ctx.fillRect(0,0,width,photoHeight);
+      ctx.strokeStyle='rgba(209,173,98,.42)';ctx.lineWidth=3;ctx.strokeRect(margin,margin,width-margin*2,photoHeight-margin*2);
+      ctx.fillStyle='#d1ad62';ctx.font='700 27px Arial';ctx.textAlign='center';ctx.fillText('ADD A VEHICLE PHOTO IN MANAGE FLEET',width/2,photoHeight/2);ctx.textAlign='left';
+    }
+
+    const brandY=photoHeight+58, footerLineY=height-145, footerTextY=height-78;
+    ctx.fillStyle='#d1ad62';ctx.font='700 30px Arial';ctx.fillText('VNX  /  DRIVE & CONCIERGE',margin,brandY);
+    let cursor=brandY+58;
+    ctx.fillStyle='#ffffff';ctx.font=`700 ${story?66:60}px Arial`;
+    const titleLines=canvasTextLines(ctx,v.name||'VNX Fleet',width-margin*2,2);
+    const titleLineHeight=story?74:66;titleLines.forEach((line,i)=>ctx.fillText(line,margin,cursor+i*titleLineHeight));
+    cursor+=titleLines.length*titleLineHeight+14;
+    ctx.fillStyle='#c9c9c9';ctx.font=`600 ${story?30:27}px Arial`;
+    ctx.fillText(fitCanvasText(ctx,v.category_label||v.filter_category||'Available vehicle',width-margin*2),margin,cursor);cursor+=story?60:52;
+    ctx.fillStyle='#d1ad62';ctx.font=`700 ${story?40:36}px Arial`;
+    ctx.fillText(v.daily_rate?`From KES ${Number(v.daily_rate).toLocaleString()} / day`:'Ask us for today’s rate',margin,cursor);cursor+=story?76:66;
+
+    const featureSpace=Math.max(0,footerLineY-cursor-20), rowStep=features.length?Math.min(story?62:48,featureSpace/features.length):0;
+    const featureFont=story?29:26;
+    features.forEach((feature,i)=>{
+      const y=cursor+i*rowStep;ctx.fillStyle='#d1ad62';ctx.beginPath();ctx.arc(margin+7,y-9,6,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#f4f4f4';ctx.font=`600 ${featureFont}px Arial`;ctx.fillText(fitCanvasText(ctx,feature,width-margin*2-32),margin+30,y);
+    });
+    ctx.fillStyle='#d1ad62';ctx.fillRect(margin,footerLineY,width-margin*2,2);
+    ctx.fillStyle='#ffffff';ctx.font=`700 ${story?29:25}px Arial`;ctx.fillText(story?'TAP THE LINK  ·  VNX VEHICLE DETAILS':'VIEW THIS VEHICLE  ·  VNX DRIVE & CONCIERGE',margin,footerTextY);
   };
-  const wrapCanvasText=(ctx,text,x,y,maxWidth,lineHeight,maxLines)=>{let line='',lines=[];for(const word of String(text).split(/\s+/)){const test=line?`${line} ${word}`:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);lines.slice(0,maxLines).forEach((l,i)=>ctx.fillText(l,x,y+i*lineHeight));};
+  const canvasTextLines=(ctx,text,maxWidth,maxLines)=>{
+    const lines=[];let line='';
+    for(const word of String(text).split(/\s+/)){
+      const next=line?`${line} ${word}`:word;
+      if(ctx.measureText(next).width>maxWidth&&line){lines.push(line);line=word;}else line=next;
+    }
+    if(line)lines.push(line);
+    if(lines.length>maxLines){
+      const last=lines[maxLines-1];let clipped=last;
+      while(clipped&&ctx.measureText(`${clipped}…`).width>maxWidth)clipped=clipped.slice(0,-1);
+      lines.length=maxLines;lines[maxLines-1]=`${clipped.trimEnd()}…`;
+    }
+    return lines;
+  };
+  const fitCanvasText=(ctx,text,maxWidth)=>{
+    let value=String(text),fontSize=Number(ctx.font.match(/(\d+(?:\.\d+)?)px/)?.[1])||28;
+    while(value&&ctx.measureText(value).width>maxWidth&&fontSize>20){fontSize--;ctx.font=ctx.font.replace(/\d+(?:\.\d+)?px/,`${fontSize}px`);}
+    if(ctx.measureText(value).width>maxWidth){while(value&&ctx.measureText(`${value}…`).width>maxWidth)value=value.slice(0,-1);value=`${value.trimEnd()}…`;}
+    return value;
+  };
   window.renderInstagramStudio = async function (requestedId) {
     if(!await isStaff()){if($('igStudioNotice'))$('igStudioNotice').textContent='Sign in with a VNX staff account to use this tool.';return;}
     const select=$('igVehicleSelect'); if(!select)return;
